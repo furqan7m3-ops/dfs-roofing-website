@@ -37,6 +37,49 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
 }
 
+// Stats count-up: runs once when the strip scrolls into view
+const stats = document.querySelector('.stats');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (stats && 'IntersectionObserver' in window && !reduceMotion) {
+  const nums = stats.querySelectorAll('[data-count]');
+  const fmt = (el, v) => {
+    const d = Number(el.dataset.decimals || 0);
+    el.textContent = v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) + (el.dataset.suffix || '');
+  };
+  // Expo ease-out: fast start, gentle settle
+  const ease = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
+
+  nums.forEach((el) => {
+    el.setAttribute('aria-label', el.textContent); // screen readers get the final value, not every tick
+    fmt(el, 0);
+  });
+
+  const statsIO = new IntersectionObserver((entries) => {
+    if (!entries[0].isIntersecting) return;
+    statsIO.disconnect();
+    nums.forEach((el, i) => {
+      const target = Number(el.dataset.count);
+      const duration = 1800;
+      const delay = i * 120;
+      let start = null;
+      let done = false;
+      const finish = () => { if (done) return; done = true; fmt(el, target); el.classList.add('is-done'); };
+      const tick = (now) => {
+        if (done) return;
+        if (start === null) start = now + delay;
+        const t = Math.min(Math.max((now - start) / duration, 0), 1);
+        if (t >= 1) return finish();
+        fmt(el, target * ease(t));
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      // Safety net: if frames are throttled (background tab), still land on the exact value
+      setTimeout(finish, delay + duration + 300);
+    });
+  }, { threshold: 0.4 });
+  statsIO.observe(stats);
+}
+
 // Quote form: client-side validation (no backend wired yet)
 const form = document.getElementById('quoteForm');
 form.addEventListener('submit', (e) => {

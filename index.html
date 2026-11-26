@@ -51,7 +51,7 @@
         <span class="header__phone-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
         <span><small>Call us today</small><strong>(555) 123-4567</strong></span>
       </a>
-      <a href="#contact" class="btn btn--primary">Get a Free Quote</a>
+      <a href="#contact" class="btn btn--primary btn--sm">Get a Free Quote</a>
     </div>
 
     <button class="menu-toggle" id="menuOpen" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
@@ -96,25 +96,31 @@
       <h1>Roofing you can <span class="accent">rely on.</span></h1>
       <p class="hero__lead">Installations, repairs and inspections, done properly the first time. Honest quotes, tidy crews, and a 10-year workmanship warranty on every roof.</p>
       <div class="hero__ctas">
-        <a href="#contact" class="btn btn--primary btn--lg">Get a Free Quote</a>
-        <a href="tel:+15551234567" class="btn btn--ghost-light btn--lg"><i class="fa-solid fa-phone" aria-hidden="true"></i> (555) 123-4567</a>
+        <a href="#contact" class="btn btn--primary btn--md">Get a Free Quote <i class="fa-solid fa-arrow-right btn__arrow" aria-hidden="true"></i></a>
+        <span class="hero__call">or call <a href="tel:+15551234567">(555) 123-4567</a></span>
       </div>
-      <ul class="hero__trust">
-        <li><i class="fa-solid fa-star" aria-hidden="true"></i> 4.9 on Google</li>
-        <li>15+ years experience</li>
-        <li>Fully insured</li>
-        <li>Free inspections</li>
-      </ul>
+      <div class="hero__proof">
+        <p class="hero__rating">
+          <span class="hero__stars" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+          <span><strong>4.9</strong> from 120+ Google reviews</span>
+        </p>
+        <ul class="hero__trust">
+          <li>15+ years experience</li>
+          <li>Fully insured</li>
+          <li>Free inspections</li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <!-- ======================= STATS ======================= -->
   <section class="stats" aria-label="Company highlights">
     <div class="container stats__grid">
-      <div class="stat"><span class="stat__num">15+</span><span class="stat__label">Years serving local homeowners</span></div>
-      <div class="stat"><span class="stat__num">850+</span><span class="stat__label">Roofs installed and repaired</span></div>
-      <div class="stat"><span class="stat__num">4.9</span><span class="stat__label">Average rating from 120+ Google reviews</span></div>
-      <div class="stat"><span class="stat__num">10 yr</span><span class="stat__label">Workmanship warranty, in writing</span></div>
+      <!-- Final values are in the markup (works without JS / for SEO); main.js counts up to them -->
+      <div class="stat"><span class="stat__num" data-count="15" data-suffix="+">15+</span><span class="stat__label">Years serving local homeowners</span></div>
+      <div class="stat"><span class="stat__num" data-count="850" data-suffix="+">850+</span><span class="stat__label">Roofs installed and repaired</span></div>
+      <div class="stat"><span class="stat__num" data-count="4.9" data-decimals="1">4.9</span><span class="stat__label">Average rating from 120+ Google reviews</span></div>
+      <div class="stat"><span class="stat__num" data-count="10" data-suffix=" yr">10 yr</span><span class="stat__label">Workmanship warranty, in writing</span></div>
     </div>
   </section>
 
